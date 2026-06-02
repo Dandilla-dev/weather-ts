@@ -5,7 +5,7 @@ import {useState} from "react";
 import type {WeatherInfo} from "../utils/types";
 
 const Data = () => {
-    const [weatherInfo, setWeatherInfo] = useState<WeatherInfo>({} as WeatherInfo);
+    const [weatherInfo, setWeatherInfo] = useState<Partial<WeatherInfo>>({});
     const [message, setMessage] = useState('Enter city name');
 
     const getWeather = (city:string) => {
@@ -23,6 +23,7 @@ const Data = () => {
             })
             .catch(error => {
                 console.log(error);
+                setWeatherInfo({});
                 setMessage('Enter correct city name');
             })
     }

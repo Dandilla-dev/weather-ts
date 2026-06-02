@@ -2,7 +2,7 @@ import type {WeatherInfo} from "../utils/types";
 
 interface WeatherProps {
     message: string,
-    weather: WeatherInfo;
+    weather: Partial<WeatherInfo>;
 }
 
 const Weather = ({weather, message}: WeatherProps) => {
